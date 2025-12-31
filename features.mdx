@@ -1,0 +1,138 @@
+---
+title: Core Features
+description: Learn about the essential tools in Acsolutions for document management and collaboration.
+---
+
+## Overview
+
+Acsolutions provides powerful tools for organizing, editing, and tracking your documents. You can structure content with folders, collaborate in real-time, maintain version history, and find information quickly through advanced search. These features help teams work efficiently without losing context.
+
+<Columns cols={2}>
+  <Card title="Folders & Structure" icon="folder" href="#document-structuring">
+    Organize documents hierarchically for easy navigation.
+  </Card>
+  <Card title="Real-time Editing" icon="edit-3" href="#real-time-editing">
+    Collaborate live with comments and suggestions.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track changes and revert to previous versions.
+  </Card>
+  <Card title="Search & Filters" icon="search" href="#search-filtering">
+    Find documents fast with powerful queries.
+  </Card>
+</Columns>
+
+## Document Structuring and Folders
+
+Create a clear hierarchy to manage your projects. Folders act as containers for documents, subfolders, and assets. You nest them up to 10 levels deep for complex structures.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Use the API or dashboard to add folders.
+
+````javascript
+// Create folder via API
+const response = await fetch('https://api.example.com/v1/folders', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({
+    name: 'Project Docs',
+    parentId: 'root'
+  })
+});
+````
+
+  </Step>
+  <Step title="Move Documents" icon="move">
+    Drag and drop in the UI or update via API.
+
+````javascript
+// Move document
+await fetch(`https://api.example.com/v1/documents/${docId}`, {
+  method: 'PATCH',
+  body: JSON.stringify({ folderId: 'new-folder-id' })
+});
+````
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Name folders descriptively, like `Q1-Reports` or `Team-Handbook`, to improve discoverability.
+</Callout>
+
+## Real-time Editing and Comments
+
+Edit documents simultaneously with team members. Changes appear instantly, and you add inline comments for feedback.
+
+<Tabs>
+  <Tab title="Web Editor" icon="globe">
+    Access via `https://dashboard.example.com/docs/{docId}`. Type `@mention` to notify users.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Subscribe to real-time updates.
+
+````javascript
+// WebSocket for live edits
+const ws = new WebSocket('wss://api.example.com/v1/docs/{docId}/events');
+ws.onmessage = (event) => {
+  const update = JSON.parse(event.data);
+  console.log('Document updated:', update);
+};
+````
+
+  </Tab>
+</Tabs>
+
+## Version History Tracking
+
+Every edit creates a new version. You view diffs, restore snapshots, or compare changes side-by-side.
+
+```mermaid
+graph TD
+    A[Initial Doc] --> B[Edit 1]
+    B --> C[Edit 2]
+    C --> D[Current]
+    D -->|Restore| C
+```
+
+<ParamField path="docId" param-type="string" required="true">
+  Document identifier for version queries.
+</ParamField>
+
+<ParamField query="version" param-type="integer">
+  Specific version number to retrieve.
+</ParamField>
+
+Fetch history:
+
+<CodeGroup tabs="JavaScript,cURL">
+````javascript
+const history = await fetch('https://api.example.com/v1/docs/{docId}/versions');
+````
+````bash
+curl "https://api.example.com/v1/docs/{docId}/versions" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+````
+</CodeGroup>
+
+## Search and Filtering Options
+
+Search across all documents with full-text, metadata, and folder filters. Results update as you type.
+
+| Filter Type | Example Query | Matches |
+|-------------|---------------|---------|
+| Full-text   | `budget report` | Content containing both words |
+| Folder      | `folder:Q1-Reports` | Documents in specific folder |
+| Date        | `created:>2024-01-01` | Created after date |
+| User        | `author:john@example.com` | Documents by user |
+
+<Expandable title="Advanced Search Syntax" default-open="false">
+
+Combine filters: `budget AND report folder:Q1 created:>2024-01-01`.
+
+<Callout kind="info">
+  Indexes update every 5 minutes for large workspaces.
+</Callout>
+
+</Expandable>

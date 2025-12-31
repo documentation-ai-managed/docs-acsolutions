@@ -1,0 +1,158 @@
+---
+title: Integrations
+description: Extend Acsolutions functionality by connecting with external tools and services.
+---
+
+## Overview
+
+Connect Acsolutions to your favorite tools to automate workflows, sync data, and enhance productivity. You can integrate with third-party apps, set up webhooks for real-time notifications, use API endpoints for custom solutions, and handle data exports and imports seamlessly.
+
+<Callout kind="info">
+  All integrations require an active Acsolutions account. Generate your `{API_KEY}` from the dashboard at `https://dashboard.example.com/settings/api`.
+</Callout>
+
+## Third-party App Connections
+
+Acsolutions supports native integrations with popular services. Use the dashboard to connect accounts quickly.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://dashboard.example.com/integrations/slack">
+    Send notifications for project updates and alerts directly to your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://dashboard.example.com/integrations/github">
+    Sync repositories, automate PR reviews, and track issues.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://dashboard.example.com/integrations/zapier">
+    Build no-code automations with 5000+ apps using Zapier.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to receive real-time events from Acsolutions, such as project changes or user actions.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.example.com/settings/webhooks` and click "New Webhook".
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events like `project.updated` or `user.created`.
+  </Step>
+  <Step title="Add Endpoint" icon="link">
+    Enter your webhook URL, e.g., `https://your-webhook-url.com/acSolutions`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and verify receipt.
+  </Step>
+</Steps>
+
+Example webhook payload:
+
+<CodeGroup tabs="JSON">
+  ```json
+  {
+    "event": "project.updated",
+    "data": {
+      "id": "proj_123",
+      "name": "Marketing Campaign",
+      "updated_at": "2024-01-15T10:30:00Z"
+    },
+    "webhook_id": "wh_456"
+  }
+  ```
+</CodeGroup>
+
+## Custom API Integrations
+
+Build bespoke integrations using Acsolutions REST API at `https://api.example.com/v1`.
+
+<ParamField path="integrations/webhooks" param-type="POST" required="true">
+  Create a new webhook subscription.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<Tabs>
+  <Tab title="Create Webhook" icon="plus">
+    <Request tabs="cURL,JavaScript">
+      ```bash
+      curl -X POST https://api.example.com/v1/integrations/webhooks \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+          "url": "https://your-webhook-url.com/acSolutions",
+          "events": ["project.updated"]
+        }'
+      ```
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/integrations/webhooks', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          url: 'https://your-webhook-url.com/acSolutions',
+          events: ['project.updated']
+        })
+      });
+      ```
+    </Request>
+  </Tab>
+  <Tab title="List Webhooks" icon="list">
+    <Request show-lines="true">
+      ```bash
+      curl -X GET https://api.example.com/v1/integrations/webhooks \
+        -H "Authorization: Bearer YOUR_API_KEY"
+      ```
+    </Request>
+  </Tab>
+</Tabs>
+
+<Response tabs="200">
+  ```json
+  {
+    "webhooks": [
+      {
+        "id": "wh_456",
+        "url": "https://your-webhook-url.com/acSolutions",
+        "events": ["project.updated"],
+        "active": true
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Export and Import Workflows
+
+Export data as CSV or JSON for analysis, or import records to populate projects.
+
+<Expandable title="Export Projects" default-open="true">
+  Use the API endpoint `GET /v1/projects/export?format=json`.
+
+  ```bash
+  curl -X GET "https://api.example.com/v1/projects/export?format=json" \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -o projects.json
+  ```
+</Expandable>
+
+<Expandable title="Import Data">
+  POST to `https://api.example.com/v1/projects/import` with multipart form data.
+
+  <Callout kind="tip">
+    Validate your CSV headers match: `name,status,owner_id`.
+  </Callout>
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Next: Authentication" icon="lock" href="/authentication">
+    Secure your integrations with API keys and OAuth.
+  </Card>
+  <Card title="API Reference" icon="book-open" href="/quickstart">
+    Explore full API documentation.
+  </Card>
+</Columns>

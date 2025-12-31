@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in Acsolutions.
+---
+
+## Recent Releases
+
+Stay current with Acsolutions updates. You receive new features, performance improvements, and bug fixes through automatic deployments. Check this page regularly or subscribe to notifications.
+
+<Callout kind="info">
+  Follow [Acsolutions GitHub](https://github.com/acSolutions/docs) for commit history and release notes.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest" icon="zap" href="#v1-5-0">
+    v1.5.0 - Major feature release
+  </Card>
+  <Card title="Previous" icon="package" href="#v1-4-2">
+    v1.4.2 - Stability improvements
+  </Card>
+  <Card title="All Releases" icon="list" href="https://github.com/acSolutions/releases" target="_blank">
+    Full changelog on GitHub
+  </Card>
+</Columns>
+
+<Update label="2024-11-15" description="v1.5.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for document editing
+- Introduced version history with diff viewer
+- New search indexing for faster page lookups
+
+## Improvements
+
+- Enhanced mobile responsiveness for documentation previews
+- Optimized image handling with lazy loading
+
+</Update>
+
+<Update label="2024-10-20" description="v1.4.2" tags={["bugfix", "improvement"]}>
+
+## Bug Fixes
+
+- Fixed markdown rendering issues with nested lists
+- Resolved authentication token expiration during long sessions
+- Corrected API rate limiting edge cases
+
+## Improvements
+
+- Better error messages for invalid YAML frontmatter
+- Streamlined sidebar navigation collapse behavior
+
+</Update>
+
+<Update label="2024-09-10" description="v1.3.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Integrated custom components system for MDX pages
+- Added webhook support for external notifications
+
+## Breaking Changes
+
+- Updated default theme colors; migrate custom CSS if overridden
+
+## Bug Fixes
+
+- Patched cross-site scripting vulnerability in user inputs
+
+</Update>
+
+## Upgrading Acsolutions
+
+Follow these steps to upgrade your Acsolutions instance safely.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+    Create a full backup of your documentation repository.
+
+````bash
+git clone your-repo.git backup-$(date +%Y%m%d)
+tar -czf docs-backup.tar.gz docs/
+````
+
+  </Step>
+  <Step title="Check Migration Notes" icon="alert-triangle">
+
+    Review breaking changes for your target version.
+
+    <Expandable title="v1.5.0 Migration Details" default-open="true">
+
+      Update your `{brandColor}` in config to `#3B82F6`.
+
+      ```yaml
+      theme:
+        brandColor: "#3B82F6"
+      ```
+
+    </Expandable>
+
+  </Step>
+  <Step title="Deploy Update" icon="upload">
+
+    Pull the latest release and redeploy.
+
+    <CodeGroup tabs="Docker,CLI">
+````dockerfile
+docker pull acsolutions/docs:latest
+docker-compose up -d
+````
+````bash
+npm install acsolutions@latest
+npm run deploy
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Test key features like search and editing.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For custom setups, consult the [Quickstart guide](/quickstart) or contact support.
+</Callout>

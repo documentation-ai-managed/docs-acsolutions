@@ -1,0 +1,131 @@
+---
+title: Quickstart Guide
+description: Get up and running with Acsolutions by setting up your account and creating your first documentation space.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- A valid email address for account verification
+- Optional: An API key if you plan to integrate programmatically later
+
+</Callout>
+
+Acsolutions runs entirely in your browser, so no downloads or installations are required.
+
+## Create Your Account
+
+Sign up for Acsolutions in under 2 minutes.
+
+<Steps>
+  <Step title="Visit the Signup Page" icon="external-link">
+    Navigate to [https://app.acsolutions.com/signup](https://app.acsolutions.com/signup).
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, full name, and a secure password. Accept the terms of service.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email from `no-reply@acsolutions.com` and click the link.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Set your workspace name (e.g., "My Project Docs") and choose a theme color like `#3B82F6`.
+  </Step>
+</Steps>
+
+## Log In to Your Workspace
+
+<Tabs>
+  <Tab title="Email & Password" icon="mail">
+    Go to [https://app.acsolutions.com/login](https://app.acsolutions.com/login) and enter your credentials.
+  </Tab>
+  <Tab title="Single Sign-On (SSO)" icon="shield">
+    If enabled by your admin, use Google or GitHub OAuth buttons on the login page.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Enable two-factor authentication (2FA) in your account settings for added security.
+</Callout>
+
+## Create Your First Project
+
+Once logged in, set up your initial documentation space.
+
+<Steps>
+  <Step title="New Project" icon="plus">
+    Click the `+ New Project` button in the top-right dashboard.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Name it "Project Alpha", add a description like "Core documentation for our app", and select folders for API, Guides, and Changelog.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit `Publish` to generate your first live docs site at `https://docs.acsolutions.com/project-alpha`.
+  </Step>
+</Steps>
+
+For programmatic access, store your API key securely:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const API_KEY = 'your-api-key-here';
+  const response = await fetch('https://api.acsolutions.com/v1/projects', {
+    headers: { Authorization: `Bearer ${API_KEY}` }
+  });
+  ```
+  ```python
+  import requests
+  API_KEY = 'your-api-key-here'
+  response = requests.get('https://api.acsolutions.com/v1/projects', headers={
+      'Authorization': f'Bearer {API_KEY}'
+  })
+  ```
+</CodeGroup>
+
+## Basic Interface Tour
+
+Explore the main areas:
+
+<Columns cols={3}>
+  <Card title="Sidebar Navigation" icon="menu" horizontal>
+    Access Projects, Workspaces, and Settings here.
+  </Card>
+  <Card title="Editor Canvas" icon="edit-3" horizontal>
+    Drag-and-drop MDX components for rich docs.
+  </Card>
+  <Card title="Preview Pane" icon="eye" horizontal>
+    Real-time live preview of your published site.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Login] --> B[Dashboard]
+    B --> C[New Project]
+    C --> D[Editor]
+    D --> E[Publish]
+    E --> F[Live Docs]
+```
+
+## Next Steps
+
+<Card title="Introduction" icon="book-open" href="/introduction">
+  Learn core concepts and best practices.
+</Card>
+
+<Card title="Authentication" icon="lock" href="/authentication">
+  Secure your API integrations.
+</Card>
+
+<Card title="Advanced Configuration" icon="settings" href="/configuration">
+  Customize your docs deeply.
+</Card>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+If login fails, clear your browser cache or try incognito mode. For project creation errors, ensure your workspace quota isn't exceeded—upgrade via billing settings.
+
+</Expandable>
